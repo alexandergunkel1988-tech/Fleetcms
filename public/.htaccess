@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Wenn Datei oder Verzeichnis existiert: Standardverhalten
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Alles andere an index.php
+RewriteRule ^ index.php [QSA,L]

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>QR-Code Scanner mit Kilometerstand Eingabe</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+	<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+	<style>
+	#log {
+		margin-top: 20px;
+		padding: 10px;
+		border: 1px solid #ccc;
+		background: #f9f9f9;
+		max-height: 200px;
+		overflow-y: auto;
+		font-family: monospace;
+	}
+	#input-container {
+		margin-top: 20px;
+		display: none;
+	}
+	#input-container input {
+		width: 80%;
+		margin-bottom: 10px;
+		padding: 5px;
+		font-size: 1em;
+	}
+	</style>
+  
+	<link href="assets/favicon.ico" rel="icon" type="image/x-icon" />
+	<link href="assets/img/touchicon.png" rel="shortcut" />
+	<link href="assets/img/touchicon.png" rel="apple-touch-icon" />
+</head>
+<body>
+  <div id="reader" style="width: 100%;"></div>
+  
+  <div id="input-container">
+    <label>QR-Code (Fahrzeug):</label><br>
+    <input type="text" id="qr-input" readonly /><br>
+    <label>Kilometerstand eingeben:</label><br>
+    <input type="number" id="km-input" min="0" /><br>
+    <button onclick="saveData()">Speichern</button>
+  </div>
+  
+  <div id="log"></div>
+
+  <script>
+    const logDiv = document.getElementById("log");
+    const inputContainer = document.getElementById("input-container");
+    const qrInput = document.getElementById("qr-input");
+    const kmInput = document.getElementById("km-input");
+
+    function logToDiv(message, isError = false) {
+      const p = document.createElement("p");
+      p.textContent = message;
+      if (isError) p.style.color = "red";
+      logDiv.appendChild(p);
+      logDiv.scrollTop = logDiv.scrollHeight;
+    }
+
+    const html5QrCode = new Html5Qrcode("reader");
+
+    function onScanSuccess(decodedText) {
+      logToDiv(`Scan erfolgreich: ${decodedText}`);
+      html5QrCode.stop()
+        .then(() => {
+          qrInput.value = decodedText;
+          kmInput.value = "";
+          inputContainer.style.display = "block";
+        })
+        .catch(err => logToDiv("Fehler beim Stoppen: " + err, true));
+    }
+
+    function startScanner() {
+      html5QrCode.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: 250 },
+        onScanSuccess,
+        error => {}
+      ).catch(err => {
+        logToDiv("Fehler beim Starten: " + err, true);
+      });
+    }
+
+	function saveData() {
+	  const qrData = qrInput.value.trim();
+	  const kmData = kmInput.value.trim();
+
+	  if (!qrData) {
+		logToDiv("Kein QR-Code erkannt.", true);
+		return;
+	  }
+	  if (!kmData || isNaN(kmData) || kmData < 0) {
+		logToDiv("Bitte gültigen Kilometerstand eingeben.", true);
+		return;
+	  }
+
+	  fetch("receiver.php", {
+		method: "POST",
+		headers: { "Content-Type": "application/x-www-form-urlencoded" },
+		body: "qr_code=" + encodeURIComponent(qrData) + "&fz_km=" + encodeURIComponent(kmData)
+	  })
+	  .then(response => {
+		if (!response.ok) throw new Error("Serverfehler: " + response.status);
+		return response.text();
+	  })
+	  .then(responseText => {
+		logToDiv("Serverantwort: " + responseText);
+		qrInput.value = "";
+		kmInput.value = "";
+		inputContainer.style.display = "none";
+
+		// Scanner nach erfolgreichem Speichern ausblenden:
+		document.getElementById("reader").style.display = "none";
+
+		// Wenn du willst, hier nicht nochmal starten, da Scanner versteckt wird
+		// startScanner();
+	  })
+	  .catch(err => {
+		logToDiv("Fehler beim Senden: " + err.message, true);
+	  });
+	}
+
+
+    // Kamera beim Laden starten
+    Html5Qrcode.getCameras().then(cameras => {
+      if (cameras && cameras.length) {
+        startScanner();
+      } else {
+        logToDiv("Keine Kamera gefunden.", true);
+      }
+    }).catch(err => {
+      logToDiv("Kamerazugriff fehlgeschlagen: " + err, true);
+    });
+  </script>
+</body>
+</html>

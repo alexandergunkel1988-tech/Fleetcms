@@ -1,0 +1,283 @@
+  body { margin:0; font-family:'Segoe UI',Arial,sans-serif; background:#f4f8fc;}
+  .navbar {
+    background: #2363d1;
+    color: #fff;
+    padding: 0 2vw;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .navbar-brand { font-size:1.3rem; font-weight:bold; letter-spacing:2px; }
+  .navbar-links a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 1rem;
+    padding: 8px 6px;
+    border-bottom: 3px solid transparent;
+    transition: .2s;
+  }
+  .navbar-links a.active,
+  .navbar-links a:hover {
+    border-bottom: 3px solid #62e4e6;
+    color: #62e4e6;
+    background: none;
+  }
+  .main { max-width:900px; margin:40px auto; background:#fff; border-radius:14px; box-shadow:0 2px 12px rgba(30,50,80,.06); padding:40px;}
+  .header { font-size:1.5rem; margin-bottom:24px; color:#1a2d4a;}
+  .button { display:inline-block; background:#2363d1; color:#fff; padding:12px 24px; border:none; border-radius:8px; font-size:1rem; cursor:pointer; text-decoration:none; transition:.2s background; margin: 5px 0;}
+  .button:hover { background:#194ea5;}
+  @media (max-width:600px){
+    .navbar {flex-direction:column; align-items:flex-start; height:auto; padding:8px 2vw;}
+    .navbar-links {display:flex; flex-wrap:wrap;}
+    .navbar-links a {margin:4px 4px;}
+    .main {padding:10vw;}
+  }
+  
+.table-fleet {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 22px #dde9f688;
+  margin-bottom: 18px;
+}
+.table-fleet thead tr {
+  background: linear-gradient(90deg, #e9f2fd 0%, #d4e6f8 100%);
+}
+.table-fleet th, .table-fleet td {
+  padding: 13px 12px;
+  text-align: left;
+  font-size: 1rem;
+}
+.table-fleet th {
+  color: #3754b4;
+  font-weight: 700;
+  border-bottom: 2px solid #d4e6f8;
+  letter-spacing: .5px;
+}
+.table-fleet tbody tr {
+  transition: background 0.14s;
+}
+.table-fleet tbody tr:hover {
+  background: #f4f8fc;
+  box-shadow: 0 2px 12px #c3e8fa44 inset;
+}
+.table-fleet td {
+  border-bottom: 1px solid #eef3fa;
+}
+.table-fleet tbody tr:last-child td {
+  border-bottom: none;
+}
+@media (max-width:800px) {
+  .table-fleet, .table-fleet thead, .table-fleet tbody, .table-fleet tr, .table-fleet th, .table-fleet td {
+    display: block;
+    width: 100%;
+  }
+  .table-fleet thead { display: none; }
+  .table-fleet tr { margin-bottom: 16px; box-shadow: 0 2px 8px #d4e6f833; border-radius: 12px; }
+  .table-fleet td {
+    padding: 12px 10px;
+    position: relative;
+    border: none;
+  }
+  .table-fleet td:before {
+    content: attr(data-label);
+    font-weight: bold;
+    color: #3754b4;
+    display: block;
+    margin-bottom: 2px;
+    font-size: .97em;
+  }
+}
+
+
+.nav-toggle {
+  display: none;
+}
+.nav-toggle-label {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+  margin-left: auto;
+  user-select: none;
+}
+.nav-toggle-label span {
+  display: block;
+  width: 26px;
+  height: 4px;
+  margin: 4px 0;
+  background: #3754b4;
+  border-radius: 3px;
+  transition: .17s;
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px 8px;
+    position: relative;
+  }
+  .nav-toggle-label {
+    display: flex;
+  }
+  .navbar-links {
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    margin-top: 6px;
+    background: #fff;
+    box-shadow: 0 2px 10px #dde9f688;
+    border-radius: 12px;
+    padding: 10px 0 8px 0;
+    z-index: 10;
+    position: absolute;
+    left: 0;
+    top: 54px;
+  }
+  .navbar-links a {
+    margin: 2px 16px;
+    background: none;
+    border-radius: 8px;
+    padding: 12px 8px;
+    color: #3754b4;
+    font-size: 1.06rem;
+    box-shadow: none;
+    border-bottom: 1px solid #f3f5fa;
+  }
+  .navbar-links a:last-child {
+    border-bottom: none;
+  }
+  .nav-toggle:checked ~ .nav-toggle-label span {
+    background: #2264f2;
+  }
+  .nav-toggle:checked ~ .navbar-links {
+    display: flex;
+    animation: fadeIn .23s;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0;}
+  to { opacity: 1;}
+}
+
+
+.fleet-details-maincard {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 24px #dde6f655;
+  padding: 32px 32px 22px 32px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 34px;
+}
+.fleet-main-info {
+  flex: 2 1 340px;
+  min-width: 250px;
+}
+.fleet-qrbox {
+  flex: 1 1 160px;
+  text-align: center;
+  align-self: center;
+}
+.fleet-section-row {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.fleet-section-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 3px 12px #c7d5ea26;
+  padding: 26px 20px 18px 20px;
+  flex: 1 1 330px;
+  min-width: 240px;
+}
+.fleet-section-card legend, .fleet-details-maincard legend {
+  font-size: 1.18em;
+  color: #17457c;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+.fleet-info-list dt {
+  font-weight: 600;
+  color: #3656a0;
+  margin-top: 7px;
+  margin-bottom: 2px;
+}
+.fleet-info-list dd {
+  margin-left: 0;
+  margin-bottom: 8px;
+  color: #333;
+}
+.fleet-details-imgs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.fleet-details-imgs img {
+  border-radius: 7px;
+  border: 1px solid #cad0da;
+  max-height: 90px;
+  background: #f9fafc;
+}
+.qr-img {
+  margin-top: 5px;
+  display: block;
+  border: 1px solid #cad0da;
+  border-radius: 10px;
+  background: #f7fafd;
+  height: 95px;
+}
+@media (max-width: 950px) {
+  .fleet-details-maincard, .fleet-section-row { flex-direction: column; gap:18px;}
+  .fleet-qrbox { align-self: flex-start; }
+}
+.fleet-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+.fleet-history-table th, .fleet-history-table td {
+  padding: 7px 6px;
+  font-size: .99em;
+}
+.fleet-history-table th {
+  background: #e9f2fd;
+  color: #3754b4;
+}
+.fleet-history-table tr:nth-child(even) {
+  background: #f6f7fb;
+}
+.cms-button {
+  background: linear-gradient(90deg, #17457c 0%, #2563a7 100%);
+  color: #fff;
+  border: none;
+  padding: 7px 18px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 1.05em;
+  cursor: pointer;
+  margin: 0 4px 0 8px;
+  box-shadow: 0 1px 6px #b6cdfb33;
+  transition: background .14s, color .14s;
+  display: inline-block;
+}
+.cms-button:hover {
+  background: linear-gradient(90deg, #2563a7 0%, #17457c 100%);
+  color: #e7eefe;
+}
